@@ -81,6 +81,7 @@
       color: var(--text);
       line-height: 1.68;
       font-size: 15px;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--accent-text); }
@@ -640,8 +641,26 @@
     }
     .flow-arrow { color: var(--text-3); font-weight: 600; }
 
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: var(--topbar-h) 0 0 0;
+      background: rgba(15, 23, 42, 0.36);
+      z-index: 85;
+    }
+    .sidebar-backdrop.open { display: block; }
+
     /* CV Grid */
-    .cv-grid { display: grid; grid-template-columns: 78px repeat(5, 1fr); gap: 5px; margin: 10px 0; font-size: 12px; }
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 78px repeat(5, minmax(46px, 1fr));
+      gap: 5px;
+      margin: 10px 0;
+      font-size: 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
     .cv-cell {
       text-align: center;
       padding: 7px 4px;
@@ -677,7 +696,8 @@
     .progress-fill { height: 100%; background: var(--green); width: 0%; transition: width .25s ease; }
 
     /* Math display overflow */
-    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    .table-wrap { -webkit-overflow-scrolling: touch; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding: 6px 0; }
     .hidden-search { display: none !important; }
 
     /* Tuple chips */
@@ -696,18 +716,98 @@
     .tuple-chip.neg-pred { background: var(--surface); opacity: 0.65; }
     .tuple-chip .sub { display: block; font-size: 10px; font-weight: 400; color: var(--text-3); }
 
-    /* Responsive */
+    /* Responsive: Tablet & below */
     @media (max-width: 960px) {
-      .sidebar { transform: translateX(-100%); }
+      .sidebar {
+        width: min(84vw, 290px);
+        transform: translateX(-100%);
+      }
       .sidebar.open { transform: translateX(0); }
       .main, body.sidebar-collapsed .main { margin-left: 0; width: 100%; padding: 20px 16px 64px; }
       .main > *, body.sidebar-collapsed .main > * { max-width: 100%; }
-      details.sol .sol-body { padding: 14px 14px; }
+      details.sol .sol-body { padding: 14px; }
       .hero h1 { font-size: 28px; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .grid-3 { grid-template-columns: 1fr; }
       .grid-2 { grid-template-columns: 1fr; }
       .bar-row { grid-template-columns: 130px 1fr 42px; font-size: 12px; }
+    }
+
+    /* Responsive: Phone */
+    @media (max-width: 640px) {
+      body { font-size: 14.5px; line-height: 1.62; }
+      .topbar { padding: 0 10px; }
+      .topbar-left { gap: 8px; }
+      .brand-text { display: none; }
+      .topbar-actions { gap: 5px; flex-wrap: nowrap; }
+      .topbar-actions .btn { padding: 6px 8px; font-size: 12px; white-space: nowrap; }
+      .btn-print-desktop, .btn-view-desktop { display: none; }
+      .search-box { font-size: 16px; padding: 9px 11px; }
+      .nav-link { padding: 9px 10px; font-size: 14px; }
+
+      .main, body.sidebar-collapsed .main { padding: 14px 10px 64px; }
+      .hero { padding: 6px 0 18px; margin-bottom: 18px; }
+      .hero h1 { font-size: 24px; line-height: 1.2; }
+      .hero p { font-size: 14px; margin-bottom: 12px; }
+      .hero-jump { gap: 6px; }
+      .jump-chip { font-size: 12px; padding: 6px 9px; }
+      .hero-meta-row { gap: 8px 16px; font-size: 12px; margin-top: 12px; padding-top: 10px; }
+
+      /* Single-row swipeable chapter tabs */
+      .chapter-nav-wrap { padding: 10px; margin-bottom: 16px; gap: 8px; }
+      .part-tabs, .chapter-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .part-tabs { padding-bottom: 8px; }
+      .part-tabs::-webkit-scrollbar, .chapter-tabs::-webkit-scrollbar { display: none; }
+      .part-tab { flex: 0 0 auto; white-space: nowrap; padding: 7px 11px; font-size: 13px; }
+      .ch-tab { flex: 0 0 auto; padding: 7px 11px; font-size: 13px; }
+
+      .part-banner { margin: 24px 0 14px; gap: 8px; flex-wrap: wrap; }
+      .part-banner h2 { font-size: 20px; }
+      .chapter-card { padding: 16px 13px; margin-bottom: 16px; }
+      .chapter-header { margin-bottom: 12px; padding-bottom: 10px; }
+      .chapter-header h3 { font-size: 18px; }
+      .q-card { padding: 16px 0 4px; margin-top: 16px; }
+      .q-title { font-size: 16px; }
+
+      details.sol > summary { padding: 10px 12px; font-size: 13.5px; }
+      details.sol .sol-body { padding: 12px 11px; }
+      .callout { padding: 10px 12px; font-size: 13.5px; }
+      .visual-box { padding: 12px 10px; margin: 12px 0; }
+      .visual-title { font-size: 12.5px; margin-bottom: 10px; }
+      table { font-size: 12.5px; }
+      th, td { padding: 7px 8px; }
+      .katex-display { font-size: 0.9em; }
+
+      .bar-row { grid-template-columns: minmax(96px, 118px) 1fr 38px; gap: 8px; font-size: 12px; }
+      .grid-4 { gap: 8px; }
+      .mini-card { padding: 10px 11px; }
+      .mini-card .v { font-size: 17px; }
+      .match-strip { grid-template-columns: repeat(10, minmax(38px, 1fr)); padding-bottom: 4px; }
+      .controls { gap: 8px; }
+      .controls label { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+      .controls input[type="range"] { width: 100% !important; max-width: 100%; }
+      .pill-tab { padding: 7px 11px; font-size: 12.5px; }
+      .check-item { padding: 12px; align-items: flex-start; }
+      .check-left { font-size: 13.5px; }
+      .flow-step { font-size: 12.5px; padding: 6px 9px; }
+
+      .chapter-pager { flex-wrap: wrap; gap: 8px; }
+      .pager-status { order: -1; width: 100%; font-size: 12px; }
+      .chapter-pager .btn {
+        flex: 1 1 0;
+        min-width: 0;
+        justify-content: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding: 9px 10px;
+      }
     }
 
     /* Chapter tab bar */
@@ -833,13 +933,13 @@
     <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
     <div class="brand">
       <span class="brand-badge">ML Final</span>
-      <span>Exam Crash Course</span>
+      <span class="brand-text">Exam Crash Course</span>
     </div>
   </div>
   <div class="topbar-actions">
-    <button class="btn" id="viewModeBtn" title="Switch between single-chapter tabs and all chapters">Show all</button>
+    <button class="btn btn-view-desktop" id="viewModeBtn" title="Switch between single-chapter tabs and all chapters">Show all</button>
     <button class="btn" id="toggleAllBtn" title="Hide or reveal all solutions for practice">Hide solutions</button>
-    <button class="btn" id="printBtn" title="Print or save as PDF">Print</button>
+    <button class="btn btn-print-desktop" id="printBtn" title="Print or save as PDF">Print</button>
     <button class="btn" id="themeBtn" title="Toggle dark or light mode">Dark mode</button>
   </div>
 </header>
@@ -893,6 +993,7 @@
       <a class="nav-link" href="#formula-sheet">Formula Sheet <span class="nav-dot">14</span></a>
     </div>
   </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
   <main class="main" id="mainContent">
     <section class="hero">
@@ -3238,23 +3339,32 @@
     themeBtn.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
   });
 
-  // 2. Collapsible sidebar (desktop + mobile)
+  // 2. Collapsible sidebar (desktop + mobile drawer with backdrop)
   const sidebar = document.getElementById('sidebar');
+  const sidebarBackdrop = document.getElementById('sidebarBackdrop');
   const menuBtn = document.getElementById('menuBtn');
   const isMobile = () => window.matchMedia('(max-width: 960px)').matches;
+  const setDrawer = (open) => {
+    sidebar.classList.toggle('open', open);
+    sidebarBackdrop.classList.toggle('open', open);
+  };
   if (!isMobile() && localStorage.getItem('ml_sidebar_collapsed') === '1') {
     document.body.classList.add('sidebar-collapsed');
   }
   menuBtn.addEventListener('click', () => {
     if (isMobile()) {
-      sidebar.classList.toggle('open');
+      setDrawer(!sidebar.classList.contains('open'));
     } else {
       const collapsed = document.body.classList.toggle('sidebar-collapsed');
       localStorage.setItem('ml_sidebar_collapsed', collapsed ? '1' : '0');
     }
   });
+  sidebarBackdrop.addEventListener('click', () => setDrawer(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar.classList.contains('open')) setDrawer(false);
+  });
   sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    if (isMobile()) sidebar.classList.remove('open');
+    if (isMobile()) setDrawer(false);
   }));
 
   // 3. Practice mode: Hide/Show all solutions
@@ -3437,6 +3547,14 @@
 
     renderTabs();
     updateSidebarActive();
+
+    // Keep active tab pill scrolled into view on narrow swipeable strips
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      requestAnimationFrame(() => {
+        chapterTabsEl.querySelector('.active')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+        partTabsEl.querySelector('.active')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+      });
+    }
 
     if (opts.scrollTarget) {
       requestAnimationFrame(() => opts.scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }));
